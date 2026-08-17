@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Russell's Trip to Canada — CN Tower, Ripley's Aquarium & Downsview Park</title>
+  <style>
+    :root{
+      --accent:#d03434;
+      --muted:#6b7280;
+      --bg: #f7f7f8;
+      --card:#ffffff;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{margin:0;background:var(--bg);color:#111;}
+    .hero{
+      position:relative;
+      min-height:52vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.2));
+      pointer-events:none;
+    }
+    .hero img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:0;
+      transform:scale(1.02);
+      filter:contrast(1.03) saturate(1.02);
+    }
+    .hero .hero-content{
+      position:relative;
+      z-index:2;
+      max-width:1100px;
+      padding:2rem;
+    }
+    .title{
+      font-size:clamp(1.5rem,4vw,2.75rem);
+      margin:0 0 .25rem 0;
+      font-weight:700;
+    }
+    .subtitle{
+      margin:0;
+      color:rgba(255,255,255,0.92);
+      font-weight:600;
+      opacity:0.95;
+    }
+    .lead{
+      margin-top:.75rem;
+      color:var(--bg);
+      background: rgba(0,0,0,0.26);
+      display:inline-block;
+      padding:.35rem .6rem;
+      border-radius:999px;
+      font-weight:600;
+      font-size:.95rem;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:2rem auto;
+      padding:0 1rem 3rem;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:1.1rem;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(16,24,40,0.06);
+      overflow:hidden;
+      display:flex;
+      gap:1rem;
+      padding:1rem;
+      align-items:flex-start;
+    }
+    .left, .right{flex:1; min-width:0;}
+    .gallery{
+      display:flex;
+      gap:.6rem;
+      flex-direction:column;
+    }
+    .main-photo{
+      width:100%;
+      border-radius:8px;
+      overflow:hidden;
+      background:#000;
+      aspect-ratio:16/10;
+    }
+    .main-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+    .thumbs{display:flex;gap:.5rem;margin-top:.6rem;}
+    .thumbs img{
+      width:100%;
+      height:64px;
+      object-fit:cover;
+      border-radius:6px;
+      cursor:pointer;
+      border:2px solid transparent;
+    }
+    .thumbs img.active{border-color:var(--accent);box-shadow:0 6px 18px rgba(208,52,52,0.14);}
+    h3{margin:.1rem 0 .45rem 0;}
+    p{margin:.25rem 0;color:var(--muted);line-height:1.45;}
+    .meta{font-size:.95rem;color:#374151;font-weight:600;margin-top:.6rem;}
+    .caption{font-size:.88rem;color:#6b7280;margin-top:.45rem;}
+
+    /* Downsview section styles */
+    .downsview{
+      margin-top:1rem;
+      display:grid;
+      gap:1rem;
+    }
+    .downsview-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+    }
+    .photo-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:.6rem;
+    }
+    .photo-grid img{width:100%;height:220px;object-fit:cover;border-radius:8px;display:block;}
+
+    /* Campus section specific tweaks */
+    .campus .main-photo{aspect-ratio:16/9}
+    .campus .photo-grid img{height:180px}
+
+    /* Niagara/Engineering section tweaks */
+    .niagara .main-photo{aspect-ratio:20/6} /* better for panoramas */
+    .niagara .photo-grid img{height:160px}
+    .niagara .thumbs img{height:56px}
+
+    @media(min-width:920px){
+      .container{grid-template-columns:1fr;}
+      .card{flex-direction:row;padding:1.2rem}
+      .gallery{flex-direction:column;width:48%}
+      .right{width:52%}
+      .downsview-grid{grid-template-columns:48% 52%;}
+    }
+    @media(max-width:640px){
+      .thumbs img{height:48px}
+      .card{flex-direction:column}
+      .downsview-grid{grid-template-columns:1fr}
+      .photo-grid img{height:140px}
+      .campus .photo-grid img{height:120px}
+      .niagara .photo-grid img{height:110px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO: use image4 as the background (CN Tower photo) -->
+  <section class="hero" aria-label="CN Tower hero">
+    <img src="D:\Sublime Text\images\41.jpg" alt="Looking up at the CN Tower from its base with the entrance sign visible" />
+    <div class="hero-content">
+      <h1 class="title">Russell's Trip to Canada</h1>
+      <p class="subtitle">CN Tower & Ripley's Aquarium of Canada — Toronto highlights</p>
+      <div class="lead">Summer visit • Toronto, Ontario</div>
+    </div>
+  </section>
+
+  <!-- PART 1: CN Tower & Ripley's Aquarium -->
+  <main class="container" role="main">
+
+    <article class="card" aria-labelledby="cntower-heading">
+      <div class="left gallery" aria-hidden="false">
+        <div class="main-photo" id="mainPhotoWrap">
+          <img id="mainPhoto" src="D:\Sublime Text\images\47.jpg" alt="Aerial view of Toronto skyline from the CN Tower observation deck" />
+        </div>
+        <div class="thumbs" role="list">
+          <img src="D:\Sublime Text\images\47.jpg" alt="View from CN Tower looking toward the water" class="thumb active" data-src="D:\Sublime Text\images\47.jpg" role="listitem" />
+          <img src="D:\Sublime Text\images\50.jpg" alt="Another sweeping skyline view from high above Toronto" class="thumb" data-src="D:\Sublime Text\images\50.jpg" role="listitem" />
+        </div>
+        <div class="caption">Views from the CN Tower observation area — panoramic vistas across Lake Ontario and downtown Toronto.</div>
+      </div>
+
+      <div class="right">
+        <h3 id="cntower-heading">CN Tower — Toronto's iconic lookout</h3>
+        <p>
+          The CN Tower dominates Toronto’s skyline and is one of the city's most famous landmarks. I visited the observation levels to take in sweeping views across Lake Ontario and the downtown core.
+        </p>
+        <p>
+          Highlights include the indoor lookouts, outdoor SkyTerrace, and for thrill-seekers the EdgeWalk — a hands-free walk around the tower's exterior ledge.
+        </p>
+      </div>
+    </article>
+
+    <article class="card" aria-labelledby="ripley-heading">
+      <div class="left" style="width:40%;min-width:200px;">
+        <div class="main-photo">
+          <img src="D:\Sublime Text\images\44.jpg" alt="A fish swimming among kelp in an aquarium exhibit at Ripley's Aquarium of Canada" />
+        </div>
+      </div>
+
+      <div class="right">
+        <h3 id="ripley-heading">Ripley's Aquarium of Canada — underwater encounters</h3>
+        <p>
+          Located right next to the CN Tower, Ripley's Aquarium is a family-friendly experience featuring an impressive underwater tunnel, diverse marine life, and interactive exhibits. I loved seeing the colorful fish and the immersive kelp and reef displays.
+        </p>
+        <p>
+          The Dangerous Lagoon tunnel — where you can watch sharks and rays glide overhead — is a highlight for many visitors.
+        </p>
+      </div>
+    </article>
+
+    <!-- PART 2: Downsview Park -->
+    <section class="card downsview" aria-labelledby="downsview-heading">
+      <div class="downsview-grid" style="width:100%;">
+        <div>
+          <h3 id="downsview-heading">Part 2 — Downsview Park (65 Carl Hall Rd, North York)</h3>
+          <p>
+            On this day I visited Downsview Park and toured aviation-related exhibits and workshops. The photos below show an engine cutaway, technical manuals, a tool/parts board, and an electrical systems reference — great for anyone interested in aircraft maintenance and systems.
+          </p>
+          <p class="meta">Location: Downsview Park, 65 Carl Hall Rd, North York — an area with aviation history and community education programs.</p>
+        </div>
+
+        <div>
+          <div class="photo-grid" aria-hidden="false">
+            <img src="D:\Sublime Text\images\40.jpg" alt="Turboprop engine cutaway display at Downsview Park workshop" id="dv1" />
+            <img src="D:\Sublime Text\images\39.jpg" alt="Open binder with aircraft maintenance manual pages" id="dv2" />
+            <img src="D:\Sublime Text\images\37.jpg" alt="Workshop parts and rivet board with a guide and instructor" id="dv3" />
+            <img src="D:\Sublime Text\images\38.jpg" alt="Large electrical systems schematic poster showing symbols and formulas" id="dv4" />
+          </div>
+          <div class="caption" style="margin-top:.6rem;">Clockwise from top-left: engine cutaway, manual pages, tool/parts board, electrical systems chart.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 3: University of Toronto & Knox College (existing) -->
+    <section class="card campus" aria-labelledby="campus-heading">
+      <div class="left gallery" aria-hidden="false">
+        <div class="main-photo" id="mainPhotoWrap2">
+          <img id="mainPhoto2" src="D:\Sublime Text\images\25.jpg" alt="Wide lawn with a historic stone university building on the horizon" />
+        </div>
+        <div class="thumbs thumbs-2" role="list">
+          <img src="D:\Sublime Text\images\36.jpg" alt="University of Toronto lawn and historic buildings" class="thumb2 active" data-src="D:\Sublime Text\images\36.jpg" role="listitem" />
+          <img src="D:\Sublime Text\images\31.jpg" alt="CN Tower visible above the trees, viewed from campus edge" class="thumb2" data-src="D:\Sublime Text\images\31.jpg" role="listitem" />
+          <img src="D:\Sublime Text\images\33.jpg" alt="Tall stone tower arch gate at the university entrance" class="thumb2" data-src="D:\Sublime Text\images\33.jpg" role="listitem" />
+        </div>
+        <div class="caption">Part 3 — campus highlights: lawns, historic stone buildings, towers and college signage.</div>
+      </div>
+
+      <div class="right">
+        <h3 id="campus-heading">Part 3 — University of Toronto & Knox College</h3>
+        <p>
+          Wandering the university campus revealed expansive green quads and striking Gothic/Collegiate architecture. The stone façades, arched gateways and clock towers give the area a historic and academic character.
+        </p>
+        <p>
+          Highlights: open lawns suitable for relaxing, Knox College's stone buildings and the impressive entrance tower and arches. These photos capture the campus atmosphere and details of the masonry work.
+        </p>
+
+        <div class="photo-grid" style="margin-top:.8rem;">
+          <img src="D:\Sublime Text\images\36.jpg" alt="Stone façade of Knox College with a small informational sign" id="cv1" />
+          <img src="D:\Sublime Text\images\31.jpg" alt="Arched tower gate on campus" id="cv2" />
+          <img src="D:\Sublime Text\images\30.jpg" alt="Distant CN Tower seen from near the campus" id="cv3" />
+          <img src="D:\Sublime Text\images\33.jpg" alt="Wide shot across the campus lawn showing the main stone building" id="cv4" />
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PART 4: Niagara Falls & Engineering Exhibits (new) -->
+    <section class="card niagara" aria-labelledby="niagara-heading">
+      <div class="left gallery" aria-hidden="false">
+        <div class="main-photo" id="mainPhotoWrap3">
+          <img id="mainPhoto3" src="images/image7.jpg" alt="Close-up panorama from the tour boat near the falls with visitors in red ponchos" />
+        </div>
+        <div class="thumbs thumbs-3" role="list">
+          <img src="D:\Sublime Text\images\5.jpg" alt="On the boat, close to the waterfalls with red-poncho-clad visitors" class="thumb3 active" data-src="D:\Sublime Text\images\5.jpg" role="listitem" />
+          <img src="D:\Sublime Text\images\25.jpg" alt="A wider view of the falls seen from the riverbank" class="thumb3" data-src="D:\Sublime Text\images\25.jpg" role="listitem" />
+          <img src="D:\Sublime Text\images\29.jpg" alt="The Iron Ring monument outside an engineering building" class="thumb3" data-src="D:\Sublime Text\images\29.jpg" role="listitem" />
+          <img src="D:\Sublime Text\images\27.jpg" alt="Display of samples / engineering materials arranged like a periodic board" class="thumb3" data-src="D:\Sublime Text\images\27.jpg" role="listitem" />
+        </div>
+        <div class="caption">Part 4 — Niagara Falls boat tour and nearby engineering exhibits (The Iron Ring, materials display).</div>
+      </div>
+
+      <div class="right">
+        <h3 id="niagara-heading">Part 4 — Niagara Falls & Engineering Exhibits</h3>
+        <p>
+          The boat tour brought us close to the roaring waterfalls — wet, windy and unforgettable with everyone in protective ponchos. The panorama captures the scale and mist of the falls.
+        </p>
+        <p>
+          Nearby engineering exhibits include The Iron Ring monument (a symbol of engineering practice) and a materials/sample display showcasing elements, components, and small artifacts — a neat contrast between natural power and human engineering.
+        </p>
+
+        <div class="photo-grid" style="margin-top:.8rem;">
+          <img src="D:\Sublime Text\images\29.jpg" alt="The Iron Ring monument in front of an engineering building" id="n1" />
+          <img src="D:\Sublime Text\images\27.jpg" alt="Materials/sample display resembling a periodic layout" id="n2" />
+          <img src="D:\Sublime Text\images\5.jpg" alt="Falls seen from a riverside vantage showing cascades and observation areas" id="n3" />
+          <img src="D:\Sublime Text\images\25.jpg" alt="Panoramic boat view near the falls with visitors in red ponchos" id="n4" />
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PART 5: City Views & Great Hall (existing) -->
+    <section class="card part5" aria-labelledby="part5-heading">
+      <div class="left gallery" aria-hidden="false">
+        <div class="main-photo" id="mainPhotoWrap4">
+          <img id="mainPhoto4" src="images/image04.jpg" alt="City skyline view with CN Tower in the distance" />
+        </div>
+        <div class="thumbs thumbs-4" role="list">
+          <img src="D:\Sublime Text\images\04.jpg" alt="Wide city skyline view from above" class="thumb4 active" data-src="D:\Sublime Text\images\04.jpg" role="listitem" />
+          <img src="D:\Sublime Text\images\05.jpg" alt="Interior view of a grand hall with flags and chandeliers" class="thumb4" data-src="D:\Sublime Text\images\05.jpg" role="listitem" />
+        </div>
+        <div class="caption">Part 5 — city skyline views and the Grand Hall interior.</div>
+      </div>
+
+      <div class="right">
+        <h3 id="part5-heading">Part 5 — City Views & The Great Hall</h3>
+        <p>
+          From high above the neighbourhood the skyline stretches across the horizon, with the CN Tower punctuating the cityscape. The viewpoint shows the scale of the urban area and green corridors threading through.
+        </p>
+        <p>
+          Inside the historic Great Hall, the vaulted ceilings, hanging flags and ornate chandeliers create a stately atmosphere reminiscent of collegiate dining or ceremonial spaces.
+        </p>
+
+        <div class="photo-grid" style="margin-top:.8rem;">
+          <img src="D:\Sublime Text\images\04.jpg" alt="High-angle skyline view showing downtown and surrounding neighbourhoods" id="p5_1" />
+          <img src="D:\Sublime Text\images\05.jpg" alt="Grand interior space with flags and chandeliers" id="p5_2" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 6: Toronto Harbour & Waterfront (ADDED) -->
+    <section class="card harbour" aria-labelledby="harbour-heading">
+      <div class="left gallery" aria-hidden="false">
+        <div class="main-photo" id="mainPhotoWrap5">
+          <img id="mainPhoto5" src="D:\Sublime Text\images\01.jpg" alt="Toronto skyline from the water with CN Tower visible" />
+        </div>
+        <div class="thumbs thumbs-5" role="list">
+          <img src="D:\Sublime Text\images\01.jpg" alt="Vertical view of the CN Tower and skyline from the harbour" class="thumb5 active" data-src="D:\Sublime Text\images\01.jpg" role="listitem" />
+          <img src="D:\Sublime Text\images\02.jpg" alt="Wide waterfront view with sunlight glinting off the water" class="thumb5" data-src="D:\Sublime Text\images\02.jpg" role="listitem" />
+        </div>
+        <div class="caption">Part 6 — Toronto harbour views from the water; calm scenic vistas and skyline perspectives.</div>
+      </div>
+
+      <div class="right">
+        <h3 id="harbour-heading">Part 6 — Toronto Harbour & Waterfront</h3>
+        <p>
+          Views from the water show Toronto's skyline from a different vantage point — the CN Tower rises above the cluster of towers while boats and ferries cross the harbour. These images capture the city's waterfront energy and the light on the lake.
+        </p>
+        <p>
+          The harbour perspective is peaceful and wide, making it a great way to appreciate the scale of the skyline and the contrast between urban forms and open water.
+        </p>
+
+        <div class="photo-grid" style="margin-top:.8rem;">
+          <img src="D:\Sublime Text\images\01.jpg" alt="CN Tower and waterfront buildings seen from the harbour" id="p6_1" />
+          <img src="D:\Sublime Text\images\02.jpg" alt="Wide-angle waterfront shot with sun reflections on the water" id="p6_2" />
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Small gallery behavior for CN Tower images (Part 1)
+    (function(){
+      const thumbs = document.querySelectorAll('.thumb');
+      const main = document.getElementById('mainPhoto');
+      thumbs.forEach(t => {
+        t.addEventListener('click', () => {
+          thumbs.forEach(x=>x.classList.remove('active'));
+          t.classList.add('active');
+          const src = t.getAttribute('data-src');
+          main.setAttribute('src', src);
+          main.setAttribute('alt', t.getAttribute('alt'));
+        });
+      });
+    })();
+
+    // Gallery behavior for Campus images (Part 3)
+    (function(){
+      const thumbs2 = document.querySelectorAll('.thumb2');
+      const main2 = document.getElementById('mainPhoto2');
+      thumbs2.forEach(t => {
+        t.addEventListener('click', () => {
+          thumbs2.forEach(x=>x.classList.remove('active'));
+          t.classList.add('active');
+          const src = t.getAttribute('data-src');
+          main2.setAttribute('src', src);
+          main2.setAttribute('alt', t.getAttribute('alt'));
+        });
+      });
+    })();
+
+    // Gallery behavior for Niagara / Engineering images (Part 4)
+    (function(){
+      const thumbs3 = document.querySelectorAll('.thumb3');
+      const main3 = document.getElementById('mainPhoto3');
+      thumbs3.forEach(t => {
+        t.addEventListener('click', () => {
+          thumbs3.forEach(x=>x.classList.remove('active'));
+          t.classList.add('active');
+          const src = t.getAttribute('data-src');
+          main3.setAttribute('src', src);
+          main3.setAttribute('alt', t.getAttribute('alt'));
+        });
+      });
+    })();
+
+    // Gallery behavior for Part 5 (City Views & Great Hall)
+    (function(){
+      const thumbs4 = document.querySelectorAll('.thumb4');
+      const main4 = document.getElementById('mainPhoto4');
+      thumbs4.forEach(t => {
+        t.addEventListener('click', () => {
+          thumbs4.forEach(x=>x.classList.remove('active'));
+          t.classList.add('active');
+          const src = t.getAttribute('data-src');
+          main4.setAttribute('src', src);
+          main4.setAttribute('alt', t.getAttribute('alt'));
+        });
+      });
+    })();
+
+    // Gallery behavior for Part 6 (Harbour)
+    (function(){
+      const thumbs5 = document.querySelectorAll('.thumb5');
+      const main5 = document.getElementById('mainPhoto5');
+      thumbs5.forEach(t => {
+        t.addEventListener('click', () => {
+          thumbs5.forEach(x=>x.classList.remove('active'));
+          t.classList.add('active');
+          const src = t.getAttribute('data-src');
+          main5.setAttribute('src', src);
+          main5.setAttribute('alt', t.getAttribute('alt'));
+        });
+      });
+    })();
+
+    // Optional: simple click-to-enlarge for Downsview photos
+    (function(){
+      const dvImgs = document.querySelectorAll('#dv1,#dv2,#dv3,#dv4');
+      dvImgs.forEach(img=>{
+        img.style.cursor='zoom-in';
+        img.addEventListener('click', ()=>{
+          const w = window.open('');
+          w.document.write('<title>Photo</title>');
+          w.document.write('<img src="'+img.src+'" style="width:100%;height:auto;display:block;">');
+        });
+      });
+    })();
+
+    // Optional: click-to-enlarge for Campus photos
+    (function(){
+      const cvImgs = document.querySelectorAll('#cv1,#cv2,#cv3,#cv4');
+      cvImgs.forEach(img=>{
+        img.style.cursor='zoom-in';
+        img.addEventListener('click', ()=>{
+          const w = window.open('');
+          w.document.write('<title>Campus Photo</title>');
+          w.document.write('<img src="'+img.src+'" style="width:100%;height:auto;display:block;">');
+        });
+      });
+      const mainCampus = document.getElementById('mainPhoto2');
+      if(mainCampus){
+        mainCampus.style.cursor = 'zoom-in';
+        mainCampus.addEventListener('click', () => {
+          const w = window.open('');
+          w.document.write('<title>Main Campus Photo</title>');
+          w.document.write('<img src="'+mainCampus.src+'" style="width:100%;height:auto;display:block;">');
+        });
+      }
+    })();
+
+    // Optional: click-to-enlarge for Niagara / Engineering photos
+    (function(){
+      const nImgs = document.querySelectorAll('#n1,#n2,#n3,#n4');
+      nImgs.forEach(img=>{
+        img.style.cursor='zoom-in';
+        img.addEventListener('click', ()=>{
+          const w = window.open('');
+          w.document.write('<title>Niagara / Engineering Photo</title>');
+          w.document.write('<img src="'+img.src+'" style="width:100%;height:auto;display:block;">');
+        });
+      });
+      const mainNiagara = document.getElementById('mainPhoto3');
+      if(mainNiagara){
+        mainNiagara.style.cursor = 'zoom-in';
+        mainNiagara.addEventListener('click', () => {
+          const w = window.open('');
+          w.document.write('<title>Main Niagara Photo</title>');
+          w.document.write('<img src="'+mainNiagara.src+'" style="width:100%;height:auto;display:block;">');
+        });
+      }
+    })();
+
+    // Optional: click-to-enlarge for Part 5 photos
+    (function(){
+      const pImgs = document.querySelectorAll('#p5_1,#p5_2');
+      pImgs.forEach(img=>{
+        img.style.cursor='zoom-in';
+        img.addEventListener('click', ()=>{
+          const w = window.open('');
+          w.document.write('<title>Part 5 Photo</title>');
+          w.document.write('<img src="'+img.src+'" style="width:100%;height:auto;display:block;">');
+        });
+      });
+      const mainPart5 = document.getElementById('mainPhoto4');
+      if(mainPart5){
+        mainPart5.style.cursor = 'zoom-in';
+        mainPart5.addEventListener('click', () => {
+          const w = window.open('');
+          w.document.write('<title>Main Part 5 Photo</title>');
+          w.document.write('<img src="'+mainPart5.src+'" style="width:100%;height:auto;display:block;">');
+        });
+      }
+    })();
+
+    // Optional: click-to-enlarge for Part 6 photos
+    (function(){
+      const p6Imgs = document.querySelectorAll('#p6_1,#p6_2');
+      p6Imgs.forEach(img=>{
+        img.style.cursor='zoom-in';
+        img.addEventListener('click', ()=>{
+          const w = window.open('');
+          w.document.write('<title>Part 6 Photo</title>');
+          w.document.write('<img src="'+img.src+'" style="width:100%;height:auto;display:block;">');
+        });
+      });
+      const mainPart6 = document.getElementById('mainPhoto5');
+      if(mainPart6){
+        mainPart6.style.cursor = 'zoom-in';
+        mainPart6.addEventListener('click', () => {
+          const w = window.open('');
+          w.document.write('<title>Main Part 6 Photo</title>');
+          w.document.write('<img src="'+mainPart6.src+'" style="width:100%;height:auto;display:block;">');
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
